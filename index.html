@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engine Simulator</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <div id="dashboard">
+    <div class="dashboard-grid">
+      <div class="gauge rpm-gauge">
+        <div class="gauge-label">RPM</div>
+        <div class="gauge-value">
+          <span data-rpm>0</span>
+        </div>
+      </div>
+
+      <div class="gauge speed-gauge">
+        <div class="gauge-label">SPEED</div>
+        <div class="gauge-value">
+          <span data-speed>0</span>
+          <span class="unit">km/h</span>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <div class="info-item">
+          <span class="info-label">GEAR</span>
+          <span class="info-value" data-gear>N</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">THROTTLE</span>
+          <span class="info-value" data-throttle>0%</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">HP MOTOR</span>
+          <span class="info-value" data-hp-motor>0</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">HP RODA</span>
+          <span class="info-value" data-hp-roda>0</span>
+        </div>
+      </div>
+
+      <div class="status-panel">
+        <div class="engine-selector">
+          <label for="engine-select" class="selector-label">ENGINE</label>
+          <select id="engine-select" class="engine-select">
+            <option value="1cyl">1 Cylinder (8 HP)</option>
+            <option value="I4" selected>Inline 4 (120 HP)</option>
+            <option value="V6">V6 (220 HP)</option>
+            <option value="V8">V8 (380 HP)</option>
+          </select>
+        </div>
+        <div class="status-item">
+          <span class="status-label">STATE</span>
+          <span class="state-indicator state-off" data-state>OFF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="controls-legend">
+    <div class="legend-grid">
+      <div class="legend-section">
+        <h4>Engine</h4>
+        <div class="legend-item"><kbd>E</kbd> Start</div>
+        <div class="legend-item"><kbd>Q</kbd> Stop</div>
+        <div class="legend-item"><kbd>R</kbd> Reset</div>
+      </div>
+      <div class="legend-section">
+        <h4>Throttle</h4>
+        <div class="legend-item"><kbd>W</kbd> <kbd>↑</kbd> Gas</div>
+        <div class="legend-item"><kbd>S</kbd> <kbd>↓</kbd> Brake</div>
+      </div>
+      <div class="legend-section">
+        <h4>Gears</h4>
+        <div class="legend-item"><kbd>D</kbd> <kbd>→</kbd> Up</div>
+        <div class="legend-item"><kbd>A</kbd> <kbd>←</kbd> Down</div>
+        <div class="legend-item"><kbd>N</kbd> Neutral</div>
+      </div>
+      <div class="legend-section">
+        <h4>Other</h4>
+        <div class="legend-item"><kbd>Space</kbd> Clutch</div>
+        <div class="legend-item"><kbd>M</kbd> Mute</div>
+        <div class="legend-item"><kbd>H</kbd> Help</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
